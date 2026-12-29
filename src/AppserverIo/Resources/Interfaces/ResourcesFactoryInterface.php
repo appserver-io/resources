@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources\Interfaces;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * This class bundles several resource files to a so called resource bundle.
@@ -40,13 +40,13 @@ interface ResourcesFactoryInterface
      * Create (if necessary) and return a Resources instance for the specified logical name, with a
      * configuration based on the specified configuration string.
      *
-     * @param \AppserverIo\Lang\String $name   The name of the resources
-     * @param \AppserverIo\Lang\String $config The path to the configuration file
+     * @param \AppserverIo\Lang\Strng $name   The name of the resources
+     * @param \AppserverIo\Lang\Strng $config The path to the configuration file
      *
      * @return \AppserverIo\Resources\Interfaces\ResourcesInterface The Resources instance
      * @throws \AppserverIo\Resources\Exceptions\ResourcesException Is thrown if an exception occurs when the Resources are initialized
      */
-    public function getResources(String $name, String $config = null);
+    public function getResources(Strng $name, ?Strng $config = null);
 
     /**
      * Return the returnNull property value that will be configured on Resources instances created

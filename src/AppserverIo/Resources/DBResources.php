@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Resources\Exceptions\ResourcesKeyException;
 
@@ -50,17 +50,17 @@ class DBResources extends AbstractResources
     /**
      * Holds the data directory with the path to the resource files to export.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $config = null;
 
     /**
      * The constructor initializes the resources with the database connection to load the resources from.
      *
-     * @param \AppserverIo\Lang\String $name   Holds the logical name of the Resources to create
-     * @param \AppserverIo\Lang\String $config Holds the optional string to the configuration
+     * @param \AppserverIo\Lang\Strng $name   Holds the logical name of the Resources to create
+     * @param \AppserverIo\Lang\Strng $config Holds the optional string to the configuration
      */
-    public function __construct(String $name, String $config = null)
+    public function __construct(Strng $name, ?Strng $config = null)
     {
 
         // initialize the name
@@ -82,7 +82,7 @@ class DBResources extends AbstractResources
      * @throws \AppserverIo\Resources\Exceptions\ResourcesKeyException Is thrown if the no value for the specified key was found, and isReturnNull() returns false
      * @see \AppserverIo\Resources\Interfaces\ResourcesInterface::find()
      */
-    public function find($name, SystemLocale $systemLocale = null, ArrayList $parameter = null)
+    public function find($name, ?SystemLocale $systemLocale = null, ?ArrayList $parameter = null)
     {
 
         // if no system locale is passed, use the default one

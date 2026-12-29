@@ -74,7 +74,7 @@ interface ResourcesInterface
     /**
      * Return the logical name of this ResourcesInterface instance.
      *
-     * @return \AppserverIo\Lang\String Holds the logical name of this ResourcesInterface instance
+     * @return \AppserverIo\Lang\Strng Holds the logical name of this ResourcesInterface instance
      */
     public function getName();
 
@@ -97,5 +97,5 @@ interface ResourcesInterface
      * @throws \AppserverIo\Resources\Exceptions\ResourcesException Is thrown if an error occurs retrieving or returning the requested content
      * @throws \AppserverIo\Resources\Exceptions\ResourcesKeyException Is thrown if the no value for the specified key was found, and isReturnNull() returns false
      */
-    public function find($name, SystemLocale $systemLocale = null, ArrayList $parameter = null);
+    public function find($name, ?SystemLocale $systemLocale = null, ?ArrayList $parameter = null);
 }

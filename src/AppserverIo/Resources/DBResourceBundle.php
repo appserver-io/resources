@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Properties\Properties;
 use AppserverIo\Collections\ArrayList;
 
@@ -127,19 +127,19 @@ class DBResourceBundle extends AbstractResourceBundle
     /**
      * Holds the path to the database configuration file.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $config = null;
 
     /**
      * Initializes the resource bundle with the configuration and the locale to use.
      *
-     * @param \AppserverIo\Lang\String            $config       The configuration for the database connection
+     * @param \AppserverIo\Lang\Strng             $config       The configuration for the database connection
      * @param \AppserverIo\Resources\SystemLocale $systemLocale The system locale to use
      *
      * @return void
      */
-    protected function __construct(String $config, SystemLocale $systemLocale)
+    protected function __construct(Strng $config, SystemLocale $systemLocale)
     {
         parent::__construct($systemLocale);
         $this->config = $config;
@@ -149,12 +149,12 @@ class DBResourceBundle extends AbstractResourceBundle
      * This method initializes the property resource bundle for the propertees with the
      * passed configuration file name and locale.
      *
-     * @param \AppserverIo\Lang\String            $config       Holds the name of the property file to load the configuration from
+     * @param \AppserverIo\Lang\Strng             $config       Holds the name of the property file to load the configuration from
      * @param \AppserverIo\Resources\SystemLocale $systemLocale Holds the system locale of the property resource bundle to load
      *
      * @return \AppserverIo\Resources\PropertyResourceBundle Holds the initialized property resource bundle
      */
-    public static function getBundle(String $config, SystemLocale $systemLocale = null)
+    public static function getBundle(Strng $config, ?SystemLocale $systemLocale = null)
     {
 
         // use the default system locale if no locale has been passed
@@ -185,7 +185,7 @@ class DBResourceBundle extends AbstractResourceBundle
         $this->properties->load($this->config . ".properties");
 
         // initialize the flag to cache the resources
-        $this->cacheResources = (boolean) $this->properties->getProperty(DBResourceBundle::RESOURCE_CACHE);
+        $this->cacheResources = (bool) $this->properties->getProperty(DBResourceBundle::RESOURCE_CACHE);
 
         // initialize the database connection
         $this->db = new \PDO(
@@ -216,7 +216,7 @@ class DBResourceBundle extends AbstractResourceBundle
      *
      * @return string Holds the requested resource value
      */
-    public function find($name, ArrayList $parameter = null)
+    public function find($name, ?ArrayList $parameter = null)
     {
 
         // initialize an find the resource string

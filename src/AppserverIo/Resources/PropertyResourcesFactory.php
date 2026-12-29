@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * Factory for all property based resources.
@@ -38,13 +38,13 @@ class PropertyResourcesFactory extends AbstractResourcesFactory
      * Create and return a new resources instance with the specified logical name, after calling its init()
      * method and delegating the relevant properties. Concrete subclasses MUST implement this method.
      *
-     * @param \AppserverIo\Lang\String $name   Holds the logical name of the Resources to create
-     * @param \AppserverIo\Lang\String $config Holds the optional string to the configuration
+     * @param \AppserverIo\Lang\Strng $name   Holds the logical name of the Resources to create
+     * @param \AppserverIo\Lang\Strng $config Holds the optional string to the configuration
      *
      * @return \AppserverIo\Resources\Interfaces\ResourcesInterface Holds the initialized resources
      * @see \AppserverIo\Resources\AbstractResourcesFactory::createResources();
      */
-    protected function createResources(String $name, String $config = null)
+    protected function createResources(Strng $name, ?Strng $config = null)
     {
 
         // initialize the new Resources

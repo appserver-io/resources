@@ -76,5 +76,5 @@ interface ResourceBundleInterface
      * @throws \AppserverIo\Resources\Exceptions\ResourcesException Is thrown if an error occurs retrieving or returning the requested content
      * @throws \AppserverIo\Resources\Exceptions\ResourcesKeyException Is thrown if the no value for the specified key was found, and isReturnNull() returns FALSE
      */
-    public function find($name, ArrayList $parameter = null);
+    public function find($name, ?ArrayList $parameter = null);
 }

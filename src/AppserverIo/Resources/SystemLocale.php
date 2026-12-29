@@ -20,8 +20,8 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\Object;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Objct;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Lang\NullPointerException;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Collections\CollectionUtils;
@@ -83,7 +83,7 @@ use AppserverIo\Resources\Predicates\SystemLocaleExistsPredicate;
  * @link      https://github.com/appserver-io/resources
  * @link      http://www.appserver.io
  */
-class SystemLocale extends Object
+class SystemLocale extends Objct
 {
 
     /**
@@ -110,21 +110,21 @@ class SystemLocale extends Object
     /**
      * Holds the language.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $language = null;
 
     /**
      * Holds the country.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $country = null;
 
     /**
      * Holds the variant.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $variant = null;
 
@@ -135,19 +135,19 @@ class SystemLocale extends Object
      * (iw, ji, and in) and the new codes (he, yi, and id), but all other API on
      * Locale will return only the OLD codes.
      *
-     * @param \AppserverIo\Lang\String $language The lowercase two-letter ISO-639 code
-     * @param \AppserverIo\Lang\String $country  The uppercase two-letter ISO-3166 code
-     * @param \AppserverIo\Lang\String $variant  The vendor and browser specific code. See class description
+     * @param \AppserverIo\Lang\Strng $language The lowercase two-letter ISO-639 code
+     * @param \AppserverIo\Lang\Strng $country  The uppercase two-letter ISO-3166 code
+     * @param \AppserverIo\Lang\Strng $variant  The vendor and browser specific code. See class description
      */
-    public function __construct(String $language, String $country = null, String $variant = null)
+    public function __construct(Strng $language, ?Strng $country = null, ?Strng $variant = null)
     {
 
         // initialize the language
         $this->language = $language;
 
         // initialize the country and the variant with the passed values
-        $this->country = new String($country);
-        $this->variant = new String($variant);
+        $this->country = new Strng($country);
+        $this->variant = new Strng($variant);
 
         // initialize the country and check if at least a language
         // or a country is passed
@@ -178,15 +178,15 @@ class SystemLocale extends Object
         // if only the language was found
         if ($elements->size() == 1) {
             // initialize a new Locale
-            return new SystemLocale(new String($elements->get(0)));
+            return new SystemLocale(new Strng($elements->get(0)));
         }
 
         // if the language and the country was found
         if ($elements->size() == 2) {
             // initialize a new Locale
             return new SystemLocale(
-                new String($elements->get(0)),
-                new String($elements->get(1))
+                new Strng($elements->get(0)),
+                new Strng($elements->get(1))
             );
         }
 
@@ -194,9 +194,9 @@ class SystemLocale extends Object
         if ($elements->size() == 3) {
             // initialize a new Locale
             return new SystemLocale(
-                new String($elements->get(0)),
-                new String($elements->get(1)),
-                new String($elements->get(2))
+                new Strng($elements->get(0)),
+                new Strng($elements->get(1)),
+                new Strng($elements->get(2))
             );
         }
     }
@@ -231,12 +231,12 @@ class SystemLocale extends Object
     /**
      * Getter for the programmatic name of the entire locale, with the language, country and variant separated by underbars.
      *
-     * @return \AppserverIo\Lang\String Holds the entire locale as String object
+     * @return \AppserverIo\Lang\Strng Holds the entire locale as String object
      * @see \AppserverIo\Resources\SystemLocale::__toString()
      */
     public function toString()
     {
-        return new String($this->__toString());
+        return new Strng($this->__toString());
     }
 
     /**
@@ -292,9 +292,9 @@ class SystemLocale extends Object
     {
 
         // initialize the variables
-        $language = new String();
-        $country = new String();
-        $variant = new String();
+        $language = new Strng();
+        $country = new Strng();
+        $variant = new Strng();
 
         // get the default system locale
         $systemLocale = setlocale(LC_ALL, "0");
@@ -305,13 +305,13 @@ class SystemLocale extends Object
         // initialize the language, the country and the variant
         if ($list->size() > 0) {
             if ($list->exists(0)) {
-                $language = new String($list->get(0));
+                $language = new Strng($list->get(0));
             }
             if ($list->exists(1)) {
-                $country = new String($list->get(1));
+                $country = new Strng($list->get(1));
             }
             if ($list->exists(2)) {
-                $variant = new String($list->get(2));
+                $variant = new Strng($list->get(2));
             }
 
         } else {
@@ -355,11 +355,11 @@ class SystemLocale extends Object
     /**
      * Returns true if the passed value is equal.
      *
-     * @param \AppserverIo\Lang\Object $val The value to check
+     * @param \AppserverIo\Lang\Objct $val The value to check
      *
      * @return boolean TRUE if the passed object is equal, else FALSE
      */
-    public function equals(Object $val)
+    public function equals(Objct $val)
     {
         return $this->__toString() == $val->__toString();
     }
