@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Properties\Properties;
 
 /**
@@ -32,7 +32,7 @@ use AppserverIo\Properties\Properties;
  * @link      https://github.com/appserver-io/resources
  * @link      http://www.appserver.io
  */
-class DBResourcesTest extends \PHPUnit_Framework_TestCase
+class DBResourcesTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -48,6 +48,13 @@ class DBResourcesTest extends \PHPUnit_Framework_TestCase
      * @var string
      */
     protected $configPath = __DIR__ . '/dbresources';
+
+    /**
+     * The database connection.
+     *
+     * @var \PDO
+     */
+    protected $db;
 
     /**
      * Return's the default properties.
@@ -67,9 +74,9 @@ class DBResourcesTest extends \PHPUnit_Framework_TestCase
      * This method is called before a test is executed.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    protected function setUp()
+    protected function setUp(): void
     {
 
         // initialize the properties
@@ -108,9 +115,9 @@ class DBResourcesTest extends \PHPUnit_Framework_TestCase
      * This method is called after a test is executed.
      *
      * @return void
-     * @see \PHPUnit_Framework_TestCase::tearDown()
+     * @see \PHPUnit\Framework\TestCase::tearDown()
      */
-    protected function tearDown()
+    protected function tearDown(): void
     {
         $this->db->query('DROP TABLE `resources`');
     }
@@ -128,8 +135,8 @@ class DBResourcesTest extends \PHPUnit_Framework_TestCase
 
         // load the resources
         $dbResources = $factory->getResources(
-            new String('DBResources'),
-            new String($this->configPath)
+            new Strng('DBResources'),
+            new Strng($this->configPath)
         );
 
         // check the correct values to load
@@ -153,8 +160,8 @@ class DBResourcesTest extends \PHPUnit_Framework_TestCase
 
         // load the resources
         $dbResources = $factory->getResources(
-            new String('DBResources'),
-            new String($this->configPath)
+            new Strng('DBResources'),
+            new Strng($this->configPath)
         );
 
         // iterate over the keys and check the values
@@ -177,7 +184,7 @@ class DBResourcesTest extends \PHPUnit_Framework_TestCase
 
         // load the ResourceBundle
         $resourceBundle = DBResourceBundle::getBundle(
-            new String($this->configPath),
+            new Strng($this->configPath),
             SystemLocale::create(SystemLocale::GERMANY)
         );
 
@@ -198,7 +205,7 @@ class DBResourcesTest extends \PHPUnit_Framework_TestCase
 
         // load the ResourceBundle
         $resourceBundle = DBResourceBundle::getBundle(
-            new String($this->configPath),
+            new Strng($this->configPath),
             SystemLocale::create(SystemLocale::GERMANY)
         );
 

@@ -19,7 +19,7 @@
  */
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * This is the test for the property resources.
@@ -30,7 +30,7 @@ use AppserverIo\Lang\String;
  * @link      https://github.com/appserver-io/resources
  * @link      http://www.appserver.io
  */
-class PropertyResourcesTest extends \PHPUnit_Framework_TestCase
+class PropertyResourcesTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,8 +46,8 @@ class PropertyResourcesTest extends \PHPUnit_Framework_TestCase
 
         // load the resources
         $propertyResources = $factory->getResources(
-            new String('TestResources'),
-            new String(__DIR__ . '/data/testresources')
+            new Strng('TestResources'),
+            new Strng(__DIR__ . '/data/testresources')
         );
 
         // check the correct values to load
@@ -69,7 +69,7 @@ class PropertyResourcesTest extends \PHPUnit_Framework_TestCase
         $factory = new PropertyResourcesFactory();
 
         // load the resources
-        $propertyResources = $factory->getResources(new String("TestResources"), new String("resources/data/testresources"));
+        $propertyResources = $factory->getResources(new Strng("TestResources"), new Strng("resources/data/testresources"));
 
         // iterate over the keys and check the values
         foreach ($propertyResources->getKeys() as $key) {
@@ -91,7 +91,7 @@ class PropertyResourcesTest extends \PHPUnit_Framework_TestCase
 
         // load the ResourceBundle
         $resourceBundle = PropertyResourceBundle::getBundle(
-            new String(__DIR__ . '/data/testresources'),
+            new Strng(__DIR__ . '/data/testresources'),
             SystemLocale::create(SystemLocale::GERMANY)
         );
 
@@ -112,7 +112,7 @@ class PropertyResourcesTest extends \PHPUnit_Framework_TestCase
 
         // load the ResourceBundle
         $resourceBundle = PropertyResourceBundle::getBundle(
-            new String(__DIR__ . '/data/testresources'),
+            new Strng(__DIR__ . '/data/testresources'),
             SystemLocale::create(SystemLocale::GERMANY)
         );
 

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Resources\Interfaces\ResourcesFactoryInterface;
 
@@ -66,25 +66,25 @@ abstract class AbstractResourcesFactory implements ResourcesFactoryInterface
      * Create and return a new resources instance with the specified logical name, after calling its init()
      * method and delegating the relevant properties. Concrete subclasses MUST implement this method.
      *
-     * @param \AppserverIo\Lang\String $name   Holds the logical name of the Resources to create
-     * @param \AppserverIo\Lang\String $config Holds the optional string to the configuration
+     * @param \AppserverIo\Lang\Strng $name   Holds the logical name of the Resources to create
+     * @param \AppserverIo\Lang\Strng $config Holds the optional string to the configuration
      *
      * @return \AppserverIo\Resources\Interfaces\ResourcesInterface Holds the initialized resources
      */
-    abstract protected function createResources(String $name, String $config = null);
+    abstract protected function createResources(Strng $name, ?Strng $config = null);
 
     /**
      * Create (if necessary) and return a Resources instance for the specified logical name, with a
      * configuration based on the specified configuration string.
      *
-     * @param \AppserverIo\Lang\String $name   The name of the resources
-     * @param \AppserverIo\Lang\String $config The path to the configuration file
+     * @param \AppserverIo\Lang\Strng $name   The name of the resources
+     * @param \AppserverIo\Lang\Strng $config The path to the configuration file
      *
      * @return \AppserverIo\Resources\Interfaces\ResourcesInterface The Resources instance
      * @throws \AppserverIo\Resources\Exceptions\ResourcesException Is thrown if an exception occurs when the Resources are initialized
      * @see \AppserverIo\Resources\Interfaces\ResourcesFactoryInterface::getResources()
      */
-    public function getResources(String $name, String $config = null)
+    public function getResources(Strng $name, ?Strng $config = null)
     {
 
         // check if the resources already exists

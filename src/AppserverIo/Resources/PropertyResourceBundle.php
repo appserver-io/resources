@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Properties\Properties;
 use AppserverIo\Collections\ArrayList;
 
@@ -46,7 +46,7 @@ class PropertyResourceBundle extends AbstractResourceBundle
     /**
      * Path to the property file with the resource properties.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $config = null;
 
@@ -60,10 +60,10 @@ class PropertyResourceBundle extends AbstractResourceBundle
     /**
      * Initializes the resource bundle with the property resources from the passed file and the locale to use.
      *
-     * @param \AppserverIo\Lang\String            $config       The path to the property file with the resources
+     * @param \AppserverIo\Lang\Strng             $config       The path to the property file with the resources
      * @param \AppserverIo\Resources\SystemLocale $systemLocale The system locale to use
      */
-    protected function __construct(String $config, SystemLocale $systemLocale)
+    protected function __construct(Strng $config, SystemLocale $systemLocale)
     {
 
         // initialize the configuration
@@ -76,12 +76,12 @@ class PropertyResourceBundle extends AbstractResourceBundle
     /**
      * This method initializes the property resource bundle for the properties with the passed name and locale.
      *
-     * @param \AppserverIo\Lang\String            $config       Holds the name of the property file to load the resources from
+     * @param \AppserverIo\Lang\Strng             $config       Holds the name of the property file to load the resources from
      * @param \AppserverIo\Resources\SystemLocale $systemLocale Holds the system locale of the property resource bundle to load
      *
      * @return \AppserverIo\Resources\PropertyResourceBundle Holds the initialized property resource bundle
      */
-    public static function getBundle(String $config, SystemLocale $systemLocale = null)
+    public static function getBundle(Strng $config, ?SystemLocale $systemLocale = null)
     {
 
         // use the default system locale if no locale has been passed
@@ -134,7 +134,7 @@ class PropertyResourceBundle extends AbstractResourceBundle
      *
      * @return string Holds the requested resource value
      */
-    public function find($name, ArrayList $parameter = null)
+    public function find($name, ?ArrayList $parameter = null)
     {
 
         // initialize an find the resource string

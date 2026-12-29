@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\ArrayList;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
@@ -44,7 +44,7 @@ class PropertyResources extends AbstractResources
     /**
      * Holds the data directory with the path to the resource files to export.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $config = null;
 
@@ -52,12 +52,12 @@ class PropertyResources extends AbstractResources
      * Create and return a new resources instance with the specified logical name, after calling its init() method and
      * delegating the relevant properties. Concrete subclasses MUST implement this method.
      *
-     * @param \AppserverIo\Lang\String $name   Holds the logical name of the resources to create
-     * @param \AppserverIo\Lang\String $config Holds the optional string to the configuration
+     * @param \AppserverIo\Lang\Strng $name   Holds the logical name of the resources to create
+     * @param \AppserverIo\Lang\Strng $config Holds the optional string to the configuration
      *
      * @return void
      */
-    public function __construct(String $name, String $config = null)
+    public function __construct(Strng $name, ?Strng $config = null)
     {
 
         // initialize the superclass
@@ -79,7 +79,7 @@ class PropertyResources extends AbstractResources
      * @throws \AppserverIo\Resources\Exceptions\ResourcesKeyException Is thrown if the no value for the specified key was found, and isReturnNull() returns false
      * @see \AppserverIo\Resources\Interfaces\ResourcesInterface::find()
      */
-    public function find($name, SystemLocale $systemLocale = null, ArrayList $parameter = null)
+    public function find($name, ?SystemLocale $systemLocale = null, ?ArrayList $parameter = null)
     {
 
         // if no Locale is passed, use the property resources default one
@@ -147,7 +147,7 @@ class PropertyResources extends AbstractResources
 
         // load the active worksheet
         $worksheet = $spreadsheet->getActiveSheet();
-        $worksheet->setCellValueByColumnAndRow(0, 0, "keys");
+        $worksheet->setCellValue(array(0, 0), "keys");
 
         // get the locale keys from the default resource bundle
         $line = 1;
@@ -161,7 +161,7 @@ class PropertyResources extends AbstractResources
             $keys[] = $key;
 
             // write the keys
-            $worksheet->setCellValueByColumnAndRow($line++, 0, $key);
+            $worksheet->setCellValue(array($line++, 0), $key);
         }
 
         // initialize the column counter
@@ -170,7 +170,7 @@ class PropertyResources extends AbstractResources
         // iterate over the resource bundles and add the values
         foreach ($this->bundles as $systemLocale => $resources) {
             // write the columen with the localee
-            $worksheet->setCellValueByColumnAndRow(0, $column, $systemLocale);
+            $worksheet->setCellValue(array(0, $column), $systemLocale);
 
             // initialize the counter for the number of lines
             $line = 1;
@@ -181,7 +181,7 @@ class PropertyResources extends AbstractResources
                 $value = $resources->find($key);
 
                 // the actual data
-                $worksheet->setCellValueByColumnAndRow($line, $column, $value);
+                $worksheet->setCellValue(array($line, $column), $value);
                 $line ++;
             }
             $column ++;
@@ -220,7 +220,7 @@ class PropertyResources extends AbstractResources
         $lines = 0;
 
         // separate the content in lines
-        while ($row = fgetcsv($handle, 4096)) {
+        while ($row = fgetcsv($handle, 4096, ',', '"', '\\')) {
             $key = "";
             for ($i = 0; $i <= $this->bundles->size(); $i ++) {
                 if ($i == 0) {

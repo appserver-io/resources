@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Resources;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Resources\Interfaces\ResourcesInterface;
@@ -56,7 +56,7 @@ abstract class AbstractResources implements ResourcesInterface
     /**
      * Holds the name of the resource bundle
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $name = null;
 
@@ -71,11 +71,11 @@ abstract class AbstractResources implements ResourcesInterface
      * The constructor initializes the resources with the database connection to
      * load the resources from.
      *
-     * @param \AppserverIo\Lang\String $name Holds the logical name of the Resources to create
+     * @param \AppserverIo\Lang\Strng $name Holds the logical name of the Resources to create
      *
      * @return void
      */
-    public function __construct(String $name)
+    public function __construct(Strng $name)
     {
         $this->setName($name);
     }
@@ -83,11 +83,11 @@ abstract class AbstractResources implements ResourcesInterface
     /**
      * This method sets the name of the resource bundle.
      *
-     * @param \AppserverIo\Lang\String $name The name of the resource bundle
+     * @param \AppserverIo\Lang\Strng $name The name of the resource bundle
      *
      * @return void
      */
-    public function setName(String $name)
+    public function setName(Strng $name)
     {
         $this->name = $name;
     }
@@ -95,7 +95,7 @@ abstract class AbstractResources implements ResourcesInterface
     /**
      * This method returns the name of the resource bundle.
      *
-     * @return \AppserverIo\Lang\String The name of the resource bundle
+     * @return \AppserverIo\Lang\Strng The name of the resource bundle
      */
     public function getName()
     {

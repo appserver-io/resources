@@ -5,12 +5,12 @@
     "homepage": "https://github.com/appserver-io/resources",
     "license": "OSL-3.0",
     "require": {
-        "php": ">=5.4.0 < 8.0",
-        "appserver-io/properties": "~2.0",
-        "phpoffice/phpspreadsheet": "1.2.*"
+        "php": ">=8.2",
+        "appserver-io/properties": "^4.0",
+        "phpoffice/phpspreadsheet": "^5.10"
     },
     "require-dev": {
-        "appserver-io/build": "~1.0"
+        "phpunit/phpunit": "^10.5"
     },
     "autoload": {
         "psr-0": {
